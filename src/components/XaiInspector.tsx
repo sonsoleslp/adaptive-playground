@@ -64,17 +64,20 @@ export function XaiInspector(props: Props) {
         <SkillGraph mastery={mastery} activeSkillId={activeSkillId} projected={projected} />
       </Section>
 
-      <Section
-        icon={<BarChart3 size={16} />}
-        title="Feature Importance"
-        subtitle="drivers of the next decision"
-      >
-        <FeatureImportance features={decision.features} />
-      </Section>
+      {/* Feature importance + rationale side by side to balance the columns */}
+      <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+        <Section
+          icon={<BarChart3 size={16} />}
+          title="Feature Importance"
+          subtitle="next-decision drivers"
+        >
+          <FeatureImportance features={decision.features} />
+        </Section>
 
-      <Section icon={<Braces size={16} />} title="Algorithmic Rationale">
-        <ExplanationBox decision={decision} />
-      </Section>
+        <Section icon={<Braces size={16} />} title="Algorithmic Rationale">
+          <ExplanationBox decision={decision} />
+        </Section>
+      </div>
     </div>
   )
 }
